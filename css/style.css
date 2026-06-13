@@ -1,0 +1,761 @@
+/* ===== 基本 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+body {
+  font-family: "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", sans-serif;
+  background: #fdf3dd;
+  color: #5a4a3a;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* ===== 画面切替 ===== */
+.screen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.screen.active {
+  display: flex;
+  animation: screen-in 0.4s ease;
+}
+
+@keyframes screen-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== ホーム画面 ===== */
+.home-title {
+  font-size: clamp(28px, 4.5vw, 48px);
+  margin: 16px 0 28px;
+  color: #c47a4a;
+  letter-spacing: 0.1em;
+}
+
+.mode-cards {
+  display: flex;
+  gap: 4vw;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.mode-card {
+  width: clamp(160px, 24vw, 260px);
+  height: clamp(160px, 24vw, 260px);
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.mode-card:active {
+  transform: scale(0.94);
+}
+
+.card-numbers  { background: #ffd9d9; }
+.card-hiragana { background: #d4ecd5; }
+.card-shapes   { background: #d6e6f7; }
+
+.card-icon {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: bold;
+  color: #5a4a3a;
+}
+
+.card-label {
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: bold;
+  color: #5a4a3a;
+}
+
+.settings-btn {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  font-size: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  opacity: 0.7;
+}
+
+/* ===== マスコット(オリジナル丸キャラ) ===== */
+.mascot {
+  margin-bottom: 8px;
+}
+
+.mascot-face {
+  position: relative;
+  width: 120px;
+  height: 110px;
+  background: #f3c98b;
+  border-radius: 50% 50% 48% 48%;
+}
+
+.mascot-ear {
+  position: absolute;
+  top: -14px;
+  width: 38px;
+  height: 38px;
+  background: #f3c98b;
+  border-radius: 50%;
+  z-index: -1;
+}
+.mascot-ear.left  { left: 6px; }
+.mascot-ear.right { right: 6px; }
+
+.mascot-eye {
+  position: absolute;
+  top: 42px;
+  width: 12px;
+  height: 16px;
+  background: #5a4a3a;
+  border-radius: 50%;
+}
+.mascot-eye.left  { left: 32px; }
+.mascot-eye.right { right: 32px; }
+
+/* にっこり目(終了画面) */
+.mascot-eye.happy {
+  height: 8px;
+  width: 16px;
+  background: none;
+  border-top: 4px solid #5a4a3a;
+  border-radius: 50% 50% 0 0;
+}
+
+.mascot-cheek {
+  position: absolute;
+  top: 60px;
+  width: 18px;
+  height: 12px;
+  background: #f7a8a0;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+.mascot-cheek.left  { left: 16px; }
+.mascot-cheek.right { right: 16px; }
+
+.mascot-mouth {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 12px;
+  border-bottom: 4px solid #5a4a3a;
+  border-radius: 0 0 50% 50%;
+}
+
+.mascot-mouth.big {
+  width: 32px;
+  height: 18px;
+}
+
+.mascot.happy .mascot-face {
+  animation: bounce 1.2s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* ===== モード画面共通 ===== */
+.mode-header {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 16px;
+}
+
+.home-btn {
+  font-size: 26px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.progress-dots {
+  display: flex;
+  gap: 10px;
+  margin: 0 auto;
+  padding-right: 56px; /* ホームボタン分のバランス調整 */
+}
+
+.progress-dots .dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #e6d5b8;
+}
+
+.progress-dots .dot.done {
+  background: #f0a868;
+}
+
+.mode-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3vh;
+  width: 100%;
+  height: 100%;
+  padding-top: 70px;
+}
+
+/* 大きなタップ対象(数字・ひらがな) */
+.big-tap {
+  width: clamp(180px, 30vmin, 300px);
+  height: clamp(180px, 30vmin, 300px);
+  border-radius: 40px;
+  background: #fff;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08);
+  font-size: clamp(100px, 18vmin, 180px);
+  font-weight: bold;
+  color: #e8825a;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.big-tap:active {
+  transform: scale(0.94);
+}
+
+.big-tap.tapped {
+  animation: wiggle 0.5s ease;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-4deg) scale(1.05); }
+  75%      { transform: rotate(4deg) scale(1.05); }
+}
+
+/* 数字モード: アイテムの列 */
+.items-row {
+  display: flex;
+  gap: 2vw;
+  min-height: clamp(60px, 12vmin, 110px);
+  align-items: center;
+}
+
+.items-row .item {
+  font-size: clamp(48px, 10vmin, 90px);
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.items-row .item.pop {
+  animation: pop-in 0.45s ease forwards;
+}
+
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.3); }
+  70%  { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ひらがなモード: ことばエリア */
+.word-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: clamp(90px, 18vmin, 160px);
+  visibility: hidden;
+}
+
+.word-area.show {
+  visibility: visible;
+}
+
+.word-area .emoji {
+  font-size: clamp(64px, 13vmin, 120px);
+}
+
+.word-area.show .emoji {
+  animation: pop-in 0.45s ease forwards;
+}
+
+.word-area .word {
+  font-size: clamp(26px, 4.5vmin, 42px);
+  font-weight: bold;
+  color: #7a9a5a;
+}
+
+/* 形モード */
+.shape-btn {
+  width: clamp(200px, 36vmin, 340px);
+  height: clamp(200px, 36vmin, 340px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.shape-btn:active {
+  transform: scale(0.94);
+}
+
+.shape-btn.tapped .shape {
+  animation: wiggle 0.5s ease;
+}
+
+.shape {
+  width: 80%;
+  height: 80%;
+}
+
+.shape.circle {
+  border-radius: 50%;
+}
+
+.shape.triangle {
+  clip-path: polygon(50% 4%, 2% 96%, 98% 96%);
+}
+
+.shape.square {
+  border-radius: 16px;
+}
+
+.shape-label {
+  font-size: clamp(26px, 4.5vmin, 42px);
+  font-weight: bold;
+  min-height: 1.4em;
+  color: #5a4a3a;
+}
+
+/* 「つぎへ」ボタン */
+.next-btn {
+  font-size: clamp(26px, 4vmin, 38px);
+  font-weight: bold;
+  color: #fff;
+  background: #f0a868;
+  padding: 18px 56px;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+  visibility: hidden;
+  transition: transform 0.2s ease;
+}
+
+.next-btn.show {
+  visibility: visible;
+  animation: pop-in 0.4s ease;
+}
+
+.next-btn:active {
+  transform: scale(0.94);
+}
+
+/* ===== 終了画面 ===== */
+.end-message {
+  font-size: clamp(34px, 6vw, 60px);
+  color: #c47a4a;
+  margin: 20px 0 36px;
+  letter-spacing: 0.08em;
+}
+
+.big-btn {
+  font-size: clamp(24px, 3.5vmin, 34px);
+  font-weight: bold;
+  color: #fff;
+  background: #8fce91;
+  padding: 20px 60px;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.big-btn:active {
+  transform: scale(0.94);
+}
+
+/* 花吹雪(控えめ) */
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti .piece {
+  position: absolute;
+  top: -24px;
+  font-size: 24px;
+  animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(220deg); opacity: 0.6; }
+}
+
+/* ===== 設定画面 ===== */
+.settings-title {
+  font-size: clamp(28px, 4vw, 40px);
+  color: #c47a4a;
+  margin-bottom: 30px;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(520px, 86vw);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px 28px;
+  font-size: clamp(20px, 2.8vmin, 26px);
+  font-weight: bold;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* トグルスイッチ */
+.toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 72px;
+  height: 40px;
+  border-radius: 999px;
+  background: #ddd1bb;
+  position: relative;
+  transition: background 0.25s ease;
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.25s ease;
+}
+
+.toggle:checked {
+  background: #8fce91;
+}
+
+.toggle:checked::after {
+  left: 36px;
+}
+
+.level-btns {
+  display: flex;
+  gap: 10px;
+}
+
+.level-btn {
+  font-size: 20px;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-radius: 14px;
+  background: #f1e6cf;
+  color: #5a4a3a;
+}
+
+.level-btn.active {
+  background: #f0a868;
+  color: #fff;
+}
+
+.level-btn:disabled {
+  opacity: 0.35;
+}
+
+/* ===== ホーム: 2大カテゴリ ===== */
+.category-cards {
+  display: flex;
+  gap: 5vw;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.category-card {
+  width: clamp(180px, 30vw, 300px);
+  height: clamp(180px, 30vw, 300px);
+  border-radius: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.category-card:active {
+  transform: scale(0.94);
+}
+
+.cat-learn  { background: #ffe6c7; }
+.cat-puzzle { background: #d8e9d6; }
+
+.cat-icon {
+  font-size: clamp(56px, 9vw, 96px);
+  line-height: 1;
+}
+
+.cat-label {
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: bold;
+  color: #5a4a3a;
+}
+
+/* ===== サブメニュー ===== */
+.menu-title {
+  font-size: clamp(26px, 4vw, 40px);
+  color: #c47a4a;
+  margin-bottom: 24px;
+}
+
+/* ===== ヘッダーのごほうびカウンタ ===== */
+.reward-count {
+  margin-left: auto;
+  min-width: 56px;
+  text-align: right;
+  font-size: clamp(18px, 2.4vmin, 24px);
+  font-weight: bold;
+  color: #e8825a;
+}
+
+.reward-count.pop {
+  animation: pop-in 0.4s ease;
+}
+
+/* progress-dots はヘッダー中央に置きたいので余白調整を解除 */
+.progress-dots {
+  padding-right: 0;
+}
+
+/* ===== 星の形 ===== */
+.shape.star {
+  clip-path: polygon(50% 2%, 61% 38%, 98% 38%, 68% 60%, 79% 96%, 50% 74%, 21% 96%, 32% 60%, 2% 38%, 39% 38%);
+}
+
+/* ===== パズル共通 ===== */
+.puzzle-prompt {
+  font-size: clamp(24px, 3.6vmin, 36px);
+  font-weight: bold;
+  color: #5a4a3a;
+}
+
+.puzzle-target {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(90px, 16vmin, 150px);
+}
+
+.puzzle-target .shape {
+  width: clamp(80px, 14vmin, 130px);
+  height: clamp(80px, 14vmin, 130px);
+}
+
+.big-emoji {
+  font-size: clamp(70px, 14vmin, 130px);
+  line-height: 1;
+}
+
+.count-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5vw;
+  max-width: 80vw;
+  justify-content: center;
+}
+
+.count-items .item {
+  font-size: clamp(40px, 8vmin, 72px);
+  opacity: 1;
+  transform: none;
+}
+
+/* 選択肢グリッド */
+.choices {
+  display: flex;
+  gap: 3vw;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.choice {
+  width: clamp(120px, 20vmin, 180px);
+  height: clamp(120px, 20vmin, 180px);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.choice:active {
+  transform: scale(0.94);
+}
+
+.choice .shape {
+  width: 64%;
+  height: 64%;
+}
+
+.choice.draggable {
+  touch-action: none; /* タッチでのドラッグを有効化 */
+}
+
+.choice.dragging {
+  z-index: 10;
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.2);
+}
+
+.choice.correct {
+  animation: pop-in 0.45s ease;
+  box-shadow: 0 0 0 6px #8fce91, 0 6px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* 正解後は他の選択肢を選べなくする */
+.choices.done .choice:not(.correct) {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.num-choice {
+  font-size: clamp(56px, 11vmin, 100px);
+  font-weight: bold;
+  color: #e8825a;
+}
+
+/* かたちあわせの穴 */
+.shape-hole {
+  width: clamp(110px, 20vmin, 180px);
+  height: clamp(110px, 20vmin, 180px);
+  background: #e6dcc8;
+  border: 5px dashed #c9b896;
+  box-sizing: border-box;
+}
+
+.shape-hole.circle   { border-radius: 50%; }
+.shape-hole.square   { border-radius: 16px; }
+.shape-hole.triangle { clip-path: polygon(50% 4%, 2% 96%, 98% 96%); border: none; }
+.shape-hole.star     { clip-path: polygon(50% 2%, 61% 38%, 98% 38%, 68% 60%, 79% 96%, 50% 74%, 21% 96%, 32% 60%, 2% 38%, 39% 38%); border: none; }
+
+.shape-hole.filled {
+  border-style: solid;
+  animation: pop-in 0.4s ease;
+}
+
+/* まちがいタップ時のやさしい揺れ */
+.wiggle {
+  animation: wiggle 0.5s ease;
+}
+
+/* ===== 終了画面: ごほうび ===== */
+.reward-summary {
+  font-size: clamp(22px, 3.2vmin, 30px);
+  font-weight: bold;
+  color: #7a9a5a;
+  margin-bottom: 14px;
+}
+
+.sticker-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 80vw;
+  justify-content: center;
+  margin-bottom: 12px;
+  min-height: 1.4em;
+}
+
+.sticker {
+  font-size: clamp(30px, 5vmin, 46px);
+  opacity: 0;
+  transform: scale(0.3);
+  animation: pop-in 0.4s ease forwards;
+}
+
+.reward-total {
+  font-size: clamp(16px, 2.2vmin, 22px);
+  color: #b08a6a;
+  margin-bottom: 22px;
+}
+
+.end-btns {
+  display: flex;
+  gap: 4vw;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.big-btn.again {
+  background: #f0a868;
+}
+
+/* ===== タッチ反応エフェクト ===== */
+#tap-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+#tap-fx .spark {
+  position: absolute;
+  font-size: 28px;
+  transform: translate(-50%, -50%);
+  animation: tap-burst 0.6s ease-out forwards;
+}
+
+@keyframes tap-burst {
+  0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(0.5); }
+  60%  { opacity: 0.9; transform: translate(-50%, -90%) scale(1.1); }
+  100% { opacity: 0;   transform: translate(-50%, -130%) scale(0.8); }
+}

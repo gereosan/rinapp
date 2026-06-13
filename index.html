@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>りんちゃんのあそびば</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#fdf3dd">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="りんちゃん">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- タッチ反応エフェクト用のオーバーレイ(操作を阻害しない) -->
+  <div id="tap-fx" aria-hidden="true"></div>
+
+  <!-- ホーム画面: おぼえる / パズル の2大カテゴリ -->
+  <section id="screen-home" class="screen active">
+    <div class="mascot" aria-hidden="true">
+      <div class="mascot-face">
+        <div class="mascot-ear left"></div>
+        <div class="mascot-ear right"></div>
+        <div class="mascot-eye left"></div>
+        <div class="mascot-eye right"></div>
+        <div class="mascot-cheek left"></div>
+        <div class="mascot-cheek right"></div>
+        <div class="mascot-mouth"></div>
+      </div>
+    </div>
+    <h1 class="home-title">りんちゃんの あそびば</h1>
+    <div class="category-cards">
+      <button class="category-card cat-learn" data-category="learn">
+        <span class="cat-icon">🧸</span>
+        <span class="cat-label">おぼえる</span>
+      </button>
+      <button class="category-card cat-puzzle" data-category="puzzle">
+        <span class="cat-icon">🧩</span>
+        <span class="cat-label">パズル</span>
+      </button>
+    </div>
+    <button id="btn-settings" class="settings-btn" aria-label="せってい">⚙️</button>
+  </section>
+
+  <!-- サブメニュー画面(カテゴリのサブモードを JS で描画) -->
+  <section id="screen-menu" class="screen">
+    <header class="mode-header">
+      <button id="btn-menu-back" class="home-btn" aria-label="ホームへ">🏠</button>
+    </header>
+    <h2 id="menu-title" class="menu-title"></h2>
+    <div id="menu-cards" class="mode-cards"></div>
+  </section>
+
+  <!-- モード/パズル画面(中身は modes.js / puzzle.js が描画) -->
+  <section id="screen-mode" class="screen">
+    <header class="mode-header">
+      <button id="btn-home" class="home-btn" aria-label="メニューへ">🏠</button>
+      <div id="progress-dots" class="progress-dots"></div>
+      <div id="reward-count" class="reward-count" aria-hidden="true"></div>
+    </header>
+    <div id="mode-content" class="mode-content"></div>
+  </section>
+
+  <!-- 終了画面 -->
+  <section id="screen-end" class="screen">
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <div class="mascot happy" aria-hidden="true">
+      <div class="mascot-face">
+        <div class="mascot-ear left"></div>
+        <div class="mascot-ear right"></div>
+        <div class="mascot-eye left happy"></div>
+        <div class="mascot-eye right happy"></div>
+        <div class="mascot-cheek left"></div>
+        <div class="mascot-cheek right"></div>
+        <div class="mascot-mouth big"></div>
+      </div>
+    </div>
+    <h2 class="end-message">またあそぼうね</h2>
+    <p id="reward-summary" class="reward-summary"></p>
+    <div id="sticker-tray" class="sticker-tray" aria-hidden="true"></div>
+    <p id="reward-total" class="reward-total"></p>
+    <div class="end-btns">
+      <button id="btn-again" class="big-btn again">もういっかい</button>
+      <button id="btn-end-home" class="big-btn">メニューへ</button>
+    </div>
+  </section>
+
+  <!-- 設定画面 -->
+  <section id="screen-settings" class="screen">
+    <header class="mode-header">
+      <button id="btn-settings-back" class="home-btn" aria-label="もどる">🏠</button>
+    </header>
+    <h2 class="settings-title">せってい</h2>
+    <div class="settings-list">
+      <label class="setting-row">
+        <span>おしゃべり(音声)</span>
+        <input type="checkbox" id="toggle-speech" class="toggle">
+      </label>
+      <label class="setting-row">
+        <span>おんがく(BGM)</span>
+        <input type="checkbox" id="toggle-bgm" class="toggle">
+      </label>
+      <div class="setting-row level-row">
+        <span>レベル</span>
+        <div class="level-btns">
+          <button class="level-btn active" data-level="1">Lv.1</button>
+          <!-- Lv.2(ドラッグ強化)/ Lv.3(単語タップ)実装時に disabled を外す -->
+          <button class="level-btn" data-level="2" disabled>Lv.2</button>
+          <button class="level-btn" data-level="3" disabled>Lv.3</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/modes.js"></script>
+  <script src="js/puzzle.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
